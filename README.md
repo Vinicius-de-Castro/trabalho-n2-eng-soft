@@ -59,6 +59,50 @@ Os relatórios ficam em `target/surefire-reports/`. O `pom.xml` está configurad
 
 ---
 
-## Prévia das Fases 2 e 3 (após 25/11)
-- **Fase 2 (Caixa-branca):** 1 grafo de fluxo de controle + cálculo de `V(G)` + conjunto-base para cada integrante (`multaCentavos`, `podeRenovar`, `multaTotalCentavos`) + completar cobertura de ramos no JaCoCo.
-- **Fase 3 (TDD — `FilaReservas`):** commits sequenciais obrigatórios com prefixos `[red]`, `[green]` e `[refactor]`.
+## Divisão das Fases 2 e 3 (prazo: 30/11, 23h59)
+
+Cada um continua dono dos métodos que testou na fase 1.
+
+### Passo 0 — Integração do código-fonte
+Ninguém começa antes deste commit estar na `main`.
+1. Seguir o `LEIAME.md` da `atualizacao-fase2`: apagar `lib/`, trocar o `pom.xml`, copiar `src/main/java`. **Não corrigir `RegrasBiblioteca`.**
+2. Rodar `mvn test` **só com a suíte da fase 1** e anotar a cobertura de instruções e de ramos de `RegrasBiblioteca` ("antes") em `CAIXA-BRANCA.md`. Esse número tem que ser medido antes de alguém acrescentar testes.
+3. Criar o esqueleto de `CAIXA-BRANCA.md` com uma seção por integrante e commitar.
+
+### Fase 2 — Caixa-branca
+
+| Integrante | Grafo + V(G) + conjunto-base | Completar 100% de ramos (JaCoCo) em | Arquivo de teste |
+| :--- | :--- | :--- | :--- |
+| **Paulo Diego** | `multaCentavos` | `multaCentavos`, `multaTotalCentavos` | `MultasTest.java` |
+| **Claudemir Vieira** | `podeRenovar` | `podeEmprestar`, `podeRenovar` | `EmprestimoERenovacaoTest.java` |
+| **Vinicius Rodrigues** | `multaTotalCentavos` | `prazoDias`, `limiteEmprestimos`, `dataDevolucao` | `PrazoLimiteDevolucaoTest.java` |
+
+Para o seu método, cada um entrega na sua seção de `CAIXA-BRANCA.md`:
+- o grafo de fluxo de controle (foto de desenho à mão vale, salvar em `docs/`);
+- V(G) pelas **três fórmulas**: `E − N + 2`, `nós predicado + 1` e `nº de regiões`. Convenção da aula: `if`, `for`, `while`, `case` e ternário contam; `&&`/`||` e chamadas de método **não** contam;
+- os caminhos do conjunto-base e o nome do teste que cobre cada caminho. O valor esperado continua vindo **da especificação**, nunca do código.
+
+Para a cobertura: o JaCoCo conta cada lado de `&&`/`||` como ramo, então 100% de ramos pode exigir mais casos que o conjunto-base. Ramo que não der para cobrir precisa de justificativa escrita em `CAIXA-BRANCA.md`.
+
+Cada um também atualiza `DEFEITOS.md` com os defeitos dos seus métodos que **só apareceram agora**, com `Fase 2` na coluna Fase.
+
+**Fechamento:** depois do merge de todo mundo, rodar `mvn test` de novo e anotar a cobertura "depois" em `CAIXA-BRANCA.md`.
+
+### Fase 3 — TDD (`FilaReservas`) em revezamento
+
+Em revezamento, numa branch só, `tdd/fila-reservas`: cada um puxa a branch, faz os ciclos dele e passa a vez.
+
+| Ordem | Integrante | Regras |
+| :--- | :--- | :--- |
+| 1º | **Paulo Diego** | R1 (fila nova vazia), R2 (ordem de chegada entre alunos), R8 (`posicao`) |
+| 2º | **Claudemir Vieira** | R3 (professor à frente dos alunos), R5 (usuário repetido), R7 (`cancelar`) |
+| 3º | **Vinicius Rodrigues** | R4 (visitante não reserva), R6 (máximo de 5), argumentos inválidos (usuário nulo ou em branco, tipo nulo) |
+
+Regras do ciclo, que **valem para todos**:
+- Um teste por vez. Commit `[red] <descrição>` contendo **só o teste novo**, falhando (ou sem compilar). Depois `[green] <descrição>` com o **mínimo** de código para passar. `[refactor] <descrição>` quando houver algo a limpar, sem mudar o comportamento.
+- Antes de passar a vez: `mvn test` verde (exceto os testes de `RegrasBiblioteca` que já falham por defeito), `git push` e um aviso no grupo.
+- Ao final, o merge de `tdd/fila-reservas` na `main` é feito
+
+### Todos
+- Registrar o próprio uso de IA em `USO-DE-IA.md`, numa nova seção `Fase 2 e 3`.
+- **30/11 à noite:** revisão juntos antes do prazo. Cada um explica aos outros o seu grafo e os seus ciclos de TDD. É o treino para a arguição 2.
