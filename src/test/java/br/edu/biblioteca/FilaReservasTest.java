@@ -2,6 +2,7 @@ package br.edu.biblioteca;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class FilaReservasTest {
@@ -10,5 +11,11 @@ class FilaReservasTest {
     void filaNovaTemTamanhoZero() { // R1
         FilaReservas fila = new FilaReservas();
         assertEquals(0, fila.tamanho());
+    }
+
+    @Test
+    void filaNovaNaoTemProximo() { // R1
+        FilaReservas fila = new FilaReservas();
+        assertEquals(Optional.empty(), fila.proximo());
     }
 }
