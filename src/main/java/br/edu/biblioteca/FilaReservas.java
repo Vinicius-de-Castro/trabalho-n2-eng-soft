@@ -16,6 +16,10 @@ public class FilaReservas {
         return reservas.size();
     }
 
+    public int posicao(String usuario) {
+        return 0;
+    }
+
     public Optional<String> proximo() {
         if (reservas.isEmpty()) {
             return Optional.empty();
