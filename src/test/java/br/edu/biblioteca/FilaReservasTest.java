@@ -41,4 +41,13 @@ class FilaReservasTest {
         FilaReservas fila = new FilaReservas();
         assertEquals(0, fila.posicao("ana"));
     }
+
+    @Test
+    void posicaoComecaEm1NaOrdemDeChegada() { // R8
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("bia", TipoUsuario.ALUNO);
+        assertEquals(1, fila.posicao("ana"));
+        assertEquals(2, fila.posicao("bia"));
+    }
 }
