@@ -17,7 +17,7 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
-        return 0;
+        return reservas.indexOf(usuario) + 1; // indexOf devolve -1 se não achar, que vira 0
     }
 
     public Optional<String> proximo() {
