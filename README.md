@@ -39,6 +39,15 @@ Os relatórios ficam em `target/surefire-reports/`. O `pom.xml` está configurad
 ---
 
 ## Fluxo de Git combinado
+
+| Fase | Modelo | Branches |
+| :--- | :--- | :--- |
+| 1 e 2 | Uma branch por integrante, criada a partir da `main` e integrada por Pull Request | Fase 1: `test/<nome>-...`. Fase 2: `test/<nome>-caixa-branca` |
+| 3 | Uma branch só, compartilhada em revezamento | `tdd/fila-reservas` |
+
+Na fase 3 cada um faz `git pull` em `tdd/fila-reservas`, faz os seus ciclos `[red]`/`[green]`/`[refactor]`, faz `git push` e avisa o próximo. O merge na `main` é feito uma vez, no final, com **"Create a merge commit"**, nunca com "Squash and merge", para não perder o histórico de TDD.
+
+### Fase 1
 1. Crie uma branch a partir da `main` para a sua parte:
    ```bash
    git checkout -b test/vinicius-prazo-devolucao
