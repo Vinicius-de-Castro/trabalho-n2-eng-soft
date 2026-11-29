@@ -25,4 +25,14 @@ class FilaReservasTest {
         fila.reservar("ana", TipoUsuario.ALUNO);
         assertEquals(1, fila.tamanho());
     }
+
+    @Test
+    void proximoRemoveAlunosNaOrdemDeChegada() { // R2
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("bia", TipoUsuario.ALUNO);
+        assertEquals(Optional.of("ana"), fila.proximo());
+        assertEquals(Optional.of("bia"), fila.proximo());
+        assertEquals(0, fila.tamanho());
+    }
 }
