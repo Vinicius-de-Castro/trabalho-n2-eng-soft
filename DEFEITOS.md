@@ -90,6 +90,20 @@ Inferidas só pelas entradas e saídas acima (caixa-preta, sem abrir o `.jar`):
 6. **Teto total errado** — quando a soma passa de 10000 o método devolve 5000 (`{0, 30, 29, 3}` -> 5000), enquanto 9900 e 10000 exatos saem certos.
 7. **`multaTotalCentavos` não valida elemento negativo** — pode ser consequência do defeito 1.
 
+#### Confirmação no código-fonte (Fase 2)
+Com o código liberado, as 7 hipóteses se confirmaram em `RegrasBiblioteca.java`:
+
+| Hipótese | Causa no código |
+| :--- | :--- |
+| 1 e 7 | `multaCentavos` não tem nenhum `if (diasAtraso < 0)`, e `multaTotalCentavos` não valida os elementos. |
+| 2 | Linha 59: `dias <= 11` em vez de `dias <= 10`. |
+| 3 | Não existe teto de 5000 em `multaCentavos`, e o estouro de `int` vem de `(dias - 10) * 200` (linha 62). |
+| 4 | Linha 56: `diasAtraso - 2` em vez de `diasAtraso - 3`. |
+| 5 | Linha 94: o laço começa em `i = 1` em vez de `i = 0`. |
+| 6 | Linha 98: devolve `TETO_MULTA_CENTAVOS` (5000) em vez de `TETO_MULTA_TOTAL_CENTAVOS` (10000). |
+
+**Nenhum defeito novo nas multas na Fase 2.** Os testes dos caminhos-base de `multaCentavos` (ver `CAIXA-BRANCA.md`) só reencontraram o defeito 4.
+
 ### Hipóteses de defeito — empréstimo e renovação (Claudemir Vieira)
 Inferidas só pelas entradas e saídas acima (caixa-preta, sem abrir o `.jar`):
 

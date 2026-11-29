@@ -174,4 +174,31 @@ class MultasTest {
             assertEquals(esperado, regras.multaTotalCentavos(tipo, dias));
         }
     }
+
+    /**
+     * Fase 2 (caixa-branca): um teste por caminho do conjunto-base de multaCentavos.
+     * Os nós e caminhos estão em CAIXA-BRANCA.md; o esperado continua vindo do Anexo A.
+     */
+    @Nested
+    @DisplayName("multaCentavos — caminhos do conjunto-base")
+    class MultaCentavosCaminhosBaseTest {
+
+        @Test
+        @DisplayName("C1 (1-2-4-5-7): não professor, faixa de R$ 1,00")
+        void caminho1AlunoNaFaixaDeUmReal() {
+            assertEquals(500, regras.multaCentavos(TipoUsuario.ALUNO, 5));
+        }
+
+        @Test
+        @DisplayName("C2 (1-2-3-4-5-7): professor, faixa de R$ 1,00 após a carência")
+        void caminho2ProfessorNaFaixaDeUmReal() {
+            assertEquals(500, regras.multaCentavos(TipoUsuario.PROFESSOR, 8));
+        }
+
+        @Test
+        @DisplayName("C3 (1-2-4-6-7): não professor, faixa de R$ 2,00")
+        void caminho3AlunoNaFaixaDeDoisReais() {
+            assertEquals(3000, regras.multaCentavos(TipoUsuario.ALUNO, 20));
+        }
+    }
 }
