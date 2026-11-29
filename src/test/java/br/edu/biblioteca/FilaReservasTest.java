@@ -35,4 +35,10 @@ class FilaReservasTest {
         assertEquals(Optional.of("bia"), fila.proximo());
         assertEquals(0, fila.tamanho());
     }
+
+    @Test
+    void posicaoDeQuemNaoEstaNaFilaEZero() { // R8
+        FilaReservas fila = new FilaReservas();
+        assertEquals(0, fila.posicao("ana"));
+    }
 }
