@@ -18,4 +18,11 @@ class FilaReservasTest {
         FilaReservas fila = new FilaReservas();
         assertEquals(Optional.empty(), fila.proximo());
     }
+
+    @Test
+    void reservarAumentaOTamanho() { // R2
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        assertEquals(1, fila.tamanho());
+    }
 }
