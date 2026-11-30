@@ -78,6 +78,7 @@ O resultado esperado vem sempre da especificação (**Anexo A**).
 | Fase 1 | `podeRenovar` | `VISITANTE, 0, false, false` | `false` | `true` | V1 / VL2 — visitante com 0 renovações (nunca renova) |
 | Fase 1 | `podeRenovar` | `VISITANTE, 1, false, false` | `false` | `true` | V1 / VL2 — visitante com 1 renovação (nunca renova) |
 | Fase 1 | `podeRenovar` | `PROFESSOR, 3, false, false` | `false` | `true` | VL6 — professor exatamente no limite de 3 renovações |
+| Fase 2 | `dataDevolucao` | `2026-11-22, PROFESSOR` | `2026-12-22` | `2026-12-23` | Caixa-branca (linha 34): código checa `retirada` em domingo em vez de `devolucao`, adiando indevidamente terça-feira para quarta-feira |
 
 ### Hipóteses de defeito — multas (Paulo Diego)
 Inferidas só pelas entradas e saídas acima (caixa-preta, sem abrir o `.jar`):
@@ -123,3 +124,13 @@ Com o código liberado, as hipóteses 5 e 6 sobre `podeRenovar` se confirmaram e
 | 6 | Linha 84: não há tratamento para `TipoUsuario.VISITANTE` (que deveria retornar `false` imediatamente); ele cai no ramo `: 2` do ternário, herdando o limite de `ALUNO`. |
 
 **Nenhum defeito novo em `podeRenovar` na Fase 2.** Todos os ramos do método (10/10 no JaCoCo) já estavam cobertos na Fase 1, e os dois defeitos existentes no código já haviam sido registrados.
+
+### Confirmação no código-fonte — `prazoDias`, `limiteEmprestimos`, `dataDevolucao` e `multaTotalCentavos` (Vinicius Rodrigues — Fase 2)
+Com o código-fonte liberado em `RegrasBiblioteca.java`:
+
+| Método | Causa no código |
+| :--- | :--- |
+| `prazoDias` | Linha 25: o `default` (`VISITANTE`) devolve `10` em vez de `7`. |
+| `dataDevolucao` | Linha 34: `if (retirada.getDayOfWeek() == DayOfWeek.SUNDAY)` verifica o dia da **retirada** em vez da **devolução**. Na Fase 1 isso mascarou o caso de `ALUNO` retirando no domingo (pois +14 dias também cai no domingo), falhou para `PROFESSOR` retirando na sexta (+30 dias cai no domingo e não adiou) e revelou o **novo defeito na Fase 2**: `PROFESSOR` retirando no domingo (`2026-11-22` + 30 dias = terça `2026-12-22`) é adiado indevidamente para quarta (`2026-12-23`). |
+| `limiteEmprestimos` | Nenhum defeito encontrado (implementação conforme o Anexo A). |
+| `multaTotalCentavos` | Linha 94: laço inicia em `i = 1` ignorando o primeiro elemento; elementos negativos também não são validados. *(Os 4 caminhos do conjunto-base foram formalizados em `MultaTotalCentavosCaminhosBaseTest`.)* |
