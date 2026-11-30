@@ -113,3 +113,13 @@ Inferidas só pelas entradas e saídas acima (caixa-preta, sem abrir o `.jar`):
 4. **Fronteira da multa em `podeEmprestar` deslocada (`< 1000` em vez de `<= 1000`)** — com `possuiAtraso = true`, `multa = 999` devolve `true` enquanto `multa = 1000` já devolve `false` (o caso `multa = 1000` sem atraso só passa por coincidência devido ao defeito 3).
 5. **`podeRenovar` permite 4 renovações para `PROFESSOR` (em vez de 3)** — `PROFESSOR, 3, false, false` retorna `true`, enquanto `PROFESSOR, 4, false, false` retorna `false` (provável uso de `<= 3` ou limite `4`).
 6. **`podeRenovar` permite até 2 renovações para `VISITANTE` (em vez de nunca renovar)** — `VISITANTE` com `0` e `1` retorna `true`, e com `2` passa a retornar `false` (comportamento idêntico ao limite de `ALUNO`).
+
+#### Confirmação no código-fonte — `podeRenovar` (Fase 2)
+Com o código liberado, as hipóteses 5 e 6 sobre `podeRenovar` se confirmaram em `RegrasBiblioteca.java`:
+
+| Hipótese | Causa no código |
+| :--- | :--- |
+| 5 | Linha 84: `int maximo = (tipo == TipoUsuario.PROFESSOR) ? 4 : 2;` define o teto de `PROFESSOR` como `4` em vez de `3`. |
+| 6 | Linha 84: não há tratamento para `TipoUsuario.VISITANTE` (que deveria retornar `false` imediatamente); ele cai no ramo `: 2` do ternário, herdando o limite de `ALUNO`. |
+
+**Nenhum defeito novo em `podeRenovar` na Fase 2.** Todos os ramos do método (10/10 no JaCoCo) já estavam cobertos na Fase 1, e os dois defeitos existentes no código já haviam sido registrados.

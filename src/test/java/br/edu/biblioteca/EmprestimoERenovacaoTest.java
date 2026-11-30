@@ -7,11 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 /**
- * Testes de caixa-preta (Fase 1) — Responsável: Claudemir Vieira.
+ * Testes de caixa-preta (Fase 1) e caixa-branca de podeRenovar (Fase 2) — Responsável: Claudemir Vieira.
  *
  * Métodos cobertos:
  * - podeEmprestar(TipoUsuario tipo, int emprestimosAtivos, int multaPendenteCentavos, boolean possuiAtraso)
@@ -282,6 +283,34 @@ class EmprestimoERenovacaoTest {
         void bloqueiaQuandoMultiplasCondicoesFalham(
                 TipoUsuario tipo, int renovacoesFeitas, boolean possuiReserva, boolean emAtraso) {
             assertFalse(regras.podeRenovar(tipo, renovacoesFeitas, possuiReserva, emAtraso));
+        }
+    }
+
+    /**
+     * Fase 2 (caixa-branca): um teste por caminho do conjunto-base de podeRenovar.
+     * Os nós e caminhos estão em CAIXA-BRANCA.md; o esperado continua vindo do Anexo A.
+     */
+    @Nested
+    @DisplayName("podeRenovar — caminhos do conjunto-base")
+    class PodeRenovarCaminhosBaseTest {
+
+        @Test
+        @DisplayName("C1 (1-2-3-8): renovações negativas lança IllegalArgumentException")
+        void caminho1RenovacoesNegativas() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> regras.podeRenovar(TipoUsuario.ALUNO, -1, false, false));
+        }
+
+        @Test
+        @DisplayName("C2 (1-2-4-5-7-8): professor dentro do limite de renovações")
+        void caminho2ProfessorDentroDoLimite() {
+            assertTrue(regras.podeRenovar(TipoUsuario.PROFESSOR, 2, false, false));
+        }
+
+        @Test
+        @DisplayName("C3 (1-2-4-6-7-8): aluno dentro do limite de renovações")
+        void caminho3AlunoDentroDoLimite() {
+            assertTrue(regras.podeRenovar(TipoUsuario.ALUNO, 1, false, false));
         }
     }
 }
