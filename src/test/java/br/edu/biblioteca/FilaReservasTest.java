@@ -117,4 +117,10 @@ class FilaReservasTest {
         assertEquals(1, fila.posicao("ana"));
         assertEquals(Optional.of("ana"), fila.proximo());
     }
+
+    @Test
+    void visitanteNaoPodeReservar() { // R4
+        assertThrows(IllegalStateException.class, () -> fila.reservar("lucas", TipoUsuario.VISITANTE));
+        assertEquals(0, fila.tamanho());
+    }
 }
