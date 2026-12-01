@@ -56,4 +56,20 @@ class FilaReservasTest {
         assertEquals(Optional.of("carlos"), fila.proximo());
         assertEquals(Optional.of("ana"), fila.proximo());
     }
+
+    @Test
+    void entreProfessoresValeAOrdemDeChegada() { // R3
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("carlos", TipoUsuario.PROFESSOR);
+        fila.reservar("bia", TipoUsuario.ALUNO);
+        fila.reservar("diana", TipoUsuario.PROFESSOR);
+        assertEquals(1, fila.posicao("carlos"));
+        assertEquals(2, fila.posicao("diana"));
+        assertEquals(3, fila.posicao("ana"));
+        assertEquals(4, fila.posicao("bia"));
+        assertEquals(Optional.of("carlos"), fila.proximo());
+        assertEquals(Optional.of("diana"), fila.proximo());
+        assertEquals(Optional.of("ana"), fila.proximo());
+        assertEquals(Optional.of("bia"), fila.proximo());
+    }
 }
