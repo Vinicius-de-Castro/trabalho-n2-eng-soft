@@ -80,4 +80,12 @@ class FilaReservasTest {
         assertThrows(IllegalStateException.class, () -> fila.reservar("ana", TipoUsuario.ALUNO));
         assertEquals(1, fila.tamanho());
     }
+
+    @Test
+    void professorRepetidoOuOutroTipoLancaExcecao() { // R5
+        fila.reservar("carlos", TipoUsuario.PROFESSOR);
+        assertThrows(IllegalStateException.class, () -> fila.reservar("carlos", TipoUsuario.PROFESSOR));
+        assertThrows(IllegalStateException.class, () -> fila.reservar("carlos", TipoUsuario.ALUNO));
+        assertEquals(1, fila.tamanho());
+    }
 }
