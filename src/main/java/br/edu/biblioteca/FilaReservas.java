@@ -6,13 +6,13 @@ import java.util.Optional;
 
 public class FilaReservas {
 
+    private static final int CAPACIDADE_MAXIMA = 5;
+
     private final List<String> professores = new ArrayList<>();
     private final List<String> alunos = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("Usuário obrigatório");
-        }
+        validarUsuario(usuario);
         if (tipo == null) {
             throw new IllegalArgumentException("Tipo de usuário obrigatório");
         }
@@ -22,7 +22,7 @@ public class FilaReservas {
         if (estaNaFila(usuario)) {
             throw new IllegalStateException("Usuário já está na fila");
         }
-        if (tamanho() >= 5) {
+        if (tamanho() >= CAPACIDADE_MAXIMA) {
             throw new IllegalStateException("Fila de reservas cheia");
         }
         if (tipo == TipoUsuario.PROFESSOR) {
@@ -37,9 +37,7 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("Usuário obrigatório");
-        }
+        validarUsuario(usuario);
         int indiceProfessor = professores.indexOf(usuario);
         if (indiceProfessor >= 0) {
             return indiceProfessor + 1;
@@ -52,9 +50,7 @@ public class FilaReservas {
     }
 
     public boolean cancelar(String usuario) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("Usuário obrigatório");
-        }
+        validarUsuario(usuario);
         return professores.remove(usuario) || alunos.remove(usuario);
     }
 
@@ -66,6 +62,12 @@ public class FilaReservas {
             return Optional.of(alunos.remove(0));
         }
         return Optional.empty();
+    }
+
+    private void validarUsuario(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("Usuário obrigatório");
+        }
     }
 
     private boolean estaNaFila(String usuario) {
