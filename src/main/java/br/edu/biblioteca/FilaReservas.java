@@ -6,28 +6,40 @@ import java.util.Optional;
 
 public class FilaReservas {
 
-    private final List<String> reservas = new ArrayList<>();
+    private final List<String> professores = new ArrayList<>();
+    private final List<String> alunos = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
         if (tipo == TipoUsuario.PROFESSOR) {
-            reservas.add(0, usuario);
+            professores.add(usuario);
         } else {
-            reservas.add(usuario);
+            alunos.add(usuario);
         }
     }
 
     public int tamanho() {
-        return reservas.size();
+        return professores.size() + alunos.size();
     }
 
     public int posicao(String usuario) {
-        return reservas.indexOf(usuario) + 1; // indexOf devolve -1 se não achar, que vira 0
+        int indiceProfessor = professores.indexOf(usuario);
+        if (indiceProfessor >= 0) {
+            return indiceProfessor + 1;
+        }
+        int indiceAluno = alunos.indexOf(usuario);
+        if (indiceAluno >= 0) {
+            return professores.size() + indiceAluno + 1;
+        }
+        return 0;
     }
 
     public Optional<String> proximo() {
-        if (reservas.isEmpty()) {
-            return Optional.empty();
+        if (!professores.isEmpty()) {
+            return Optional.of(professores.remove(0));
         }
-        return Optional.of(reservas.remove(0));
+        if (!alunos.isEmpty()) {
+            return Optional.of(alunos.remove(0));
+        }
+        return Optional.empty();
     }
 }
