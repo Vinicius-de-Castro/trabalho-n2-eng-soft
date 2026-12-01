@@ -16,6 +16,9 @@ public class FilaReservas {
         if (estaNaFila(usuario)) {
             throw new IllegalStateException("Usuário já está na fila");
         }
+        if (tamanho() >= 5) {
+            throw new IllegalStateException("Fila de reservas cheia");
+        }
         if (tipo == TipoUsuario.PROFESSOR) {
             professores.add(usuario);
         } else {
