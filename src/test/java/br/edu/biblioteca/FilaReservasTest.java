@@ -1,6 +1,7 @@
 package br.edu.biblioteca;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -71,5 +72,12 @@ class FilaReservasTest {
         assertEquals(Optional.of("diana"), fila.proximo());
         assertEquals(Optional.of("ana"), fila.proximo());
         assertEquals(Optional.of("bia"), fila.proximo());
+    }
+
+    @Test
+    void alunoRepetidoNaFilaLancaExcecao() { // R5
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        assertThrows(IllegalStateException.class, () -> fila.reservar("ana", TipoUsuario.ALUNO));
+        assertEquals(1, fila.tamanho());
     }
 }
