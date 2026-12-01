@@ -106,4 +106,15 @@ class FilaReservasTest {
         assertEquals(0, fila.posicao("ana"));
         assertEquals(1, fila.posicao("bia"));
     }
+
+    @Test
+    void cancelarProfessorRemoveDaFilaEDevolveTrue() { // R7
+        fila.reservar("carlos", TipoUsuario.PROFESSOR);
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        assertTrue(fila.cancelar("carlos"));
+        assertEquals(1, fila.tamanho());
+        assertEquals(0, fila.posicao("carlos"));
+        assertEquals(1, fila.posicao("ana"));
+        assertEquals(Optional.of("ana"), fila.proximo());
+    }
 }
