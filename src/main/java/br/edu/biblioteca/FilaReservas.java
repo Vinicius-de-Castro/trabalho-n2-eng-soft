@@ -10,7 +10,7 @@ public class FilaReservas {
     private final List<String> alunos = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        if (professores.contains(usuario) || alunos.contains(usuario)) {
+        if (estaNaFila(usuario)) {
             throw new IllegalStateException("Usuário já está na fila");
         }
         if (tipo == TipoUsuario.PROFESSOR) {
@@ -48,5 +48,9 @@ public class FilaReservas {
             return Optional.of(alunos.remove(0));
         }
         return Optional.empty();
+    }
+
+    private boolean estaNaFila(String usuario) {
+        return posicao(usuario) > 0;
     }
 }
