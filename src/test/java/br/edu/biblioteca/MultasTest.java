@@ -201,4 +201,38 @@ class MultasTest {
             assertEquals(3000, regras.multaCentavos(TipoUsuario.ALUNO, 20));
         }
     }
+
+    /**
+     * Fase 2 (caixa-branca): um teste por caminho do conjunto-base de multaTotalCentavos
+     * (Vinicius Rodrigues). Os nós e caminhos estão em CAIXA-BRANCA.md; o esperado vem do Anexo A.
+     */
+    @Nested
+    @DisplayName("multaTotalCentavos — caminhos do conjunto-base")
+    class MultaTotalCentavosCaminhosBaseTest {
+
+        @Test
+        @DisplayName("C1 (1-2-3-10): lista nula lança IllegalArgumentException")
+        void caminho1ListaNula() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> regras.multaTotalCentavos(TipoUsuario.ALUNO, null));
+        }
+
+        @Test
+        @DisplayName("C2 (1-2-4-5-7-9-10): lista vazia não entra no laço nem no teto")
+        void caminho2ListaVazia() {
+            assertEquals(0, regras.multaTotalCentavos(TipoUsuario.ALUNO, new int[] {}));
+        }
+
+        @Test
+        @DisplayName("C3 (1-2-4-5-6-5-7-9-10): entra no laço uma vez sem atingir o teto")
+        void caminho3EntraNoLacoSemTeto() {
+            assertEquals(500, regras.multaTotalCentavos(TipoUsuario.ALUNO, new int[] {0, 5}));
+        }
+
+        @Test
+        @DisplayName("C4 (1-2-4-5-6-5-...-7-8-9-10): entra no laço e ultrapassa o teto de R$ 100,00")
+        void caminho4EntraNoLacoEAtingeTeto() {
+            assertEquals(10000, regras.multaTotalCentavos(TipoUsuario.ALUNO, new int[] {0, 30, 30, 30}));
+        }
+    }
 }

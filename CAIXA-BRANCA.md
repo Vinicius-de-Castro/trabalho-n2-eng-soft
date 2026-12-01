@@ -24,8 +24,8 @@ A suíte da fase 1 já exercita todos os ramos. Os testes novos da fase 2 saem d
 
 | Métrica | Antes | Depois |
 | :--- | :---: | :---: |
-| Instruções | 183/183 (100%) | _a medir_ |
-| Ramos | 40/40 (100%) | _a medir_ |
+| Instruções | 183/183 (100%) | 183/183 (100%) |
+| Ramos | 40/40 (100%) | 40/40 (100%) |
 
 ---
 
@@ -149,26 +149,69 @@ O método já estava em 100% de instruções (28/28) e 100% de ramos (10/10) no 
 
 ## 4. `multaTotalCentavos` (Vinicius Rodrigues)
 
+```java
+88  public int multaTotalCentavos(TipoUsuario tipo, int[] diasAtrasoPorEmprestimo) {
+89      exigirTipo(tipo);                                                       // nó 1
+90      if (diasAtrasoPorEmprestimo == null) {                                  // nó 2 (predicado)
+91          throw new IllegalArgumentException("lista de atrasos obrigatória"); // nó 3
+92      }
+93      int total = 0;                                                          // nó 4
+94      for (int i = 1; i < diasAtrasoPorEmprestimo.length; i++) {              // nó 5 (predicado)
+95          total += multaCentavos(tipo, diasAtrasoPorEmprestimo[i]);           // nó 6
+96      }
+97      if (total > TETO_MULTA_TOTAL_CENTAVOS) {                                // nó 7 (predicado)
+98          total = TETO_MULTA_TOTAL_CENTAVOS;                                  // nó 8
+99      }
+100     return total;                                                           // nó 9
+101 }                                                                           // nó 10 (fim)
+```
+
 ### Grafo de fluxo de controle
 
-_(imagem em `docs/`)_
+![Grafo de fluxo de controle de multaTotalCentavos](docs/grafo-multaTotalCentavos.png)
+
+| Nó | Código |
+| :---: | :--- |
+| 1 | `exigirTipo(tipo);` |
+| 2 | `if (diasAtrasoPorEmprestimo == null)` (predicado) |
+| 3 | `throw new IllegalArgumentException("lista de atrasos obrigatória");` |
+| 4 | `int total = 0; int i = 1;` |
+| 5 | `for (...; i < diasAtrasoPorEmprestimo.length; ...)` (predicado) |
+| 6 | `total += multaCentavos(tipo, diasAtrasoPorEmprestimo[i]); i++;` |
+| 7 | `if (total > TETO_MULTA_TOTAL_CENTAVOS)` (predicado) |
+| 8 | `total = TETO_MULTA_TOTAL_CENTAVOS;` |
+| 9 | `return total;` |
+| 10 | `fim` (saída única do método) |
+
+Arestas: `1->2`, `2->3`, `2->4`, `3->10`, `4->5`, `5->6`, `6->5`, `5->7`, `7->8`, `7->9`, `8->9`, `9->10`.
+
+> **Observação sobre convenções:** chamadas a outros métodos (`exigirTipo` e `multaCentavos`) não contam como nós predicado. Apenas o `if` da linha 90 (nó 2), o `for` da linha 94 (nó 5) e o `if` da linha 97 (nó 7) são predicados. Assim como em `podeRenovar`, as duas saídas (`throw` no nó 3 e `return` no nó 9) convergem para o nó de saída única `10` (`fim`), mantendo o grafo planar de entrada e saída únicas exigido pelas três fórmulas de McCabe.
 
 ### V(G)
 
 | Fórmula | Cálculo | V(G) |
 | :--- | :--- | :---: |
-| `E − N + 2` | | |
-| Nós predicado + 1 | | |
-| Nº de regiões | | |
+| `E − N + 2` | `12 − 10 + 2` | `4` |
+| Nós predicado + 1 | `3 (nós 2, 5 e 7) + 1` | `4` |
+| Nº de regiões | `3 internas (R1, R2, R3) + 1 externa (R4)` | `4` |
 
 ### Conjunto-base de caminhos
 
-| Caminho | Nós percorridos | Entrada | Esperado (especificação) | Teste |
-| :--- | :--- | :--- | :--- | :--- |
-| | | | | |
+| Caminho | Nós percorridos | Entrada | Esperado (especificação) | Obtido | Teste |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| C1 | `1-2-3-10` | `ALUNO, null` | `IllegalArgumentException` | `IllegalArgumentException` | `MultaTotalCentavosCaminhosBaseTest.caminho1ListaNula` |
+| C2 | `1-2-4-5-7-9-10` | `ALUNO, {}` | `0` | `0` | `MultaTotalCentavosCaminhosBaseTest.caminho2ListaVazia` |
+| C3 | `1-2-4-5-6-5-7-9-10` | `ALUNO, {0, 5}` | `500` | `500` | `MultaTotalCentavosCaminhosBaseTest.caminho3EntraNoLacoSemTeto` |
+| C4 | `1-2-4-5-6-5-...-7-8-9-10` | `ALUNO, {0, 30, 30, 30}` | `10000` | `10000` | `MultaTotalCentavosCaminhosBaseTest.caminho4EntraNoLacoEAtingeTeto` |
+
+Os 4 caminhos cobrem todas as 12 arestas do grafo. Nota-se que, embora os 4 testes do conjunto-base passem com essas entradas, o defeito da linha 94 (`i = 1` ignorando o primeiro elemento) e a falta de validação de elementos negativos continuam presentes no código — já revelados pelos testes da fase 1 (`{12}`, `{5, 12}`, `{-1, 5}`).
+
+### Cobertura de `prazoDias`, `limiteEmprestimos` e `dataDevolucao`
+
+Os três métodos já atingiam 100% de instruções e 100% de ramos no JaCoCo com a suíte da fase 1 (`prazoDias`: 14/14 e 3/3; `limiteEmprestimos`: 14/14 e 3/3; `dataDevolucao`: 24/24 e 4/4). Ainda assim, ao inspecionar a linha 34 de `dataDevolucao` na fase 2, identificamos um defeito novo não isolado na fase 1 (`retirada.getDayOfWeek() == SUNDAY` em vez de `devolucao.getDayOfWeek() == SUNDAY`), e adicionamos o teste `professorRetirandoNoDomingoNaoAdiaDevolucaoEmDiaUtil` em `PrazoLimiteDevolucaoTest.java` (registrado em `DEFEITOS.md`).
 
 ---
 
 ## 5. Ramos não cobertos
 
-Nenhum até agora: a cobertura de ramos já é de 100% com a suíte da fase 1.
+Nenhum: a cobertura de instruções (183/183) e de ramos (40/40) de `RegrasBiblioteca` é de **100%**.

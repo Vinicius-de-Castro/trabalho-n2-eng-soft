@@ -142,5 +142,13 @@ class PrazoLimiteDevolucaoTest {
         void lancaExcecaoQuandoAmbosNulos() {
             assertThrows(IllegalArgumentException.class, () -> regras.dataDevolucao(null, null));
         }
+
+        @Test
+        @DisplayName("Fase 2: professor retirando no domingo com devolução em terça-feira não deve adiar")
+        void professorRetirandoNoDomingoNaoAdiaDevolucaoEmDiaUtil() {
+            // 2026-11-22 (Dom) + 30 dias = 2026-12-22 (Ter) -> não cai no domingo, não deve adiar
+            assertEquals(LocalDate.of(2026, 12, 22),
+                    regras.dataDevolucao(LocalDate.of(2026, 11, 22), TipoUsuario.PROFESSOR));
+        }
     }
 }
