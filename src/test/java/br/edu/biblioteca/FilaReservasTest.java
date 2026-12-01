@@ -46,4 +46,14 @@ class FilaReservasTest {
         assertEquals(1, fila.posicao("ana"));
         assertEquals(2, fila.posicao("bia"));
     }
+
+    @Test
+    void professorFicaAFrenteDeAlunoNaFila() { // R3
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("carlos", TipoUsuario.PROFESSOR);
+        assertEquals(1, fila.posicao("carlos"));
+        assertEquals(2, fila.posicao("ana"));
+        assertEquals(Optional.of("carlos"), fila.proximo());
+        assertEquals(Optional.of("ana"), fila.proximo());
+    }
 }
