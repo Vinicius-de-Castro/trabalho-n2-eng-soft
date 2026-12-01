@@ -162,4 +162,11 @@ class FilaReservasTest {
         assertThrows(IllegalArgumentException.class, () -> fila.posicao(""));
         assertThrows(IllegalArgumentException.class, () -> fila.posicao("   "));
     }
+
+    @Test
+    void cancelarComUsuarioNuloOuEmBrancoLancaExcecao() {
+        assertThrows(IllegalArgumentException.class, () -> fila.cancelar(null));
+        assertThrows(IllegalArgumentException.class, () -> fila.cancelar(""));
+        assertThrows(IllegalArgumentException.class, () -> fila.cancelar("   "));
+    }
 }
