@@ -10,6 +10,9 @@ public class FilaReservas {
     private final List<String> alunos = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("Usuário obrigatório");
+        }
         if (tipo == null) {
             throw new IllegalArgumentException("Tipo de usuário obrigatório");
         }
