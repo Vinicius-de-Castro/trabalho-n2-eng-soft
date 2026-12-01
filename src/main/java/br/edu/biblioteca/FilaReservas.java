@@ -37,7 +37,7 @@ public class FilaReservas {
     }
 
     public boolean cancelar(String usuario) {
-        return alunos.remove(usuario);
+        return professores.remove(usuario) || alunos.remove(usuario);
     }
 
     public Optional<String> proximo() {
