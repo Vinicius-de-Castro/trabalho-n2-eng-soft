@@ -10,6 +10,9 @@ public class FilaReservas {
     private final List<String> alunos = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        if (tipo == TipoUsuario.VISITANTE) {
+            throw new IllegalStateException("Visitante não pode reservar");
+        }
         if (estaNaFila(usuario)) {
             throw new IllegalStateException("Usuário já está na fila");
         }
