@@ -155,4 +155,11 @@ class FilaReservasTest {
         assertThrows(IllegalArgumentException.class, () -> fila.reservar("   ", TipoUsuario.PROFESSOR));
         assertEquals(0, fila.tamanho());
     }
+
+    @Test
+    void posicaoComUsuarioNuloOuEmBrancoLancaExcecao() {
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao(null));
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao(""));
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao("   "));
+    }
 }
