@@ -37,6 +37,9 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("Usuário obrigatório");
+        }
         int indiceProfessor = professores.indexOf(usuario);
         if (indiceProfessor >= 0) {
             return indiceProfessor + 1;
