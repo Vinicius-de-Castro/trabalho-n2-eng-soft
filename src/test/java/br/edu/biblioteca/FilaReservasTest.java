@@ -3,6 +3,7 @@ package br.edu.biblioteca;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -93,5 +94,16 @@ class FilaReservasTest {
     @Test
     void cancelarUsuarioForaDaFilaDevolveFalse() { // R7
         assertFalse(fila.cancelar("ana"));
+    }
+
+    @Test
+    void cancelarAlunoRemoveDaFilaEDevolveTrue() { // R7
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("bia", TipoUsuario.ALUNO);
+        assertTrue(fila.cancelar("ana"));
+        assertFalse(fila.cancelar("ana"));
+        assertEquals(1, fila.tamanho());
+        assertEquals(0, fila.posicao("ana"));
+        assertEquals(1, fila.posicao("bia"));
     }
 }
