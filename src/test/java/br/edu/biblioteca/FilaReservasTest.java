@@ -123,4 +123,22 @@ class FilaReservasTest {
         assertThrows(IllegalStateException.class, () -> fila.reservar("lucas", TipoUsuario.VISITANTE));
         assertEquals(0, fila.tamanho());
     }
+
+    @Test
+    void filaComportaNoMaximoCincoReservas() { // R6
+        fila.reservar("u1", TipoUsuario.ALUNO);
+        fila.reservar("u2", TipoUsuario.ALUNO);
+        fila.reservar("u3", TipoUsuario.PROFESSOR);
+        fila.reservar("u4", TipoUsuario.ALUNO);
+        fila.reservar("u5", TipoUsuario.PROFESSOR);
+        assertEquals(5, fila.tamanho());
+
+        assertThrows(IllegalStateException.class, () -> fila.reservar("u6", TipoUsuario.ALUNO));
+        assertThrows(IllegalStateException.class, () -> fila.reservar("u7", TipoUsuario.PROFESSOR));
+        assertEquals(5, fila.tamanho());
+
+        fila.proximo();
+        fila.reservar("u6", TipoUsuario.ALUNO);
+        assertEquals(5, fila.tamanho());
+    }
 }
