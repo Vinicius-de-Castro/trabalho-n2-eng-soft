@@ -1,6 +1,7 @@
 package br.edu.biblioteca;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Optional;
@@ -87,5 +88,10 @@ class FilaReservasTest {
         assertThrows(IllegalStateException.class, () -> fila.reservar("carlos", TipoUsuario.PROFESSOR));
         assertThrows(IllegalStateException.class, () -> fila.reservar("carlos", TipoUsuario.ALUNO));
         assertEquals(1, fila.tamanho());
+    }
+
+    @Test
+    void cancelarUsuarioForaDaFilaDevolveFalse() { // R7
+        assertFalse(fila.cancelar("ana"));
     }
 }
