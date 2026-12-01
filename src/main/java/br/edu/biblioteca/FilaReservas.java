@@ -9,7 +9,11 @@ public class FilaReservas {
     private final List<String> reservas = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        reservas.add(usuario);
+        if (tipo == TipoUsuario.PROFESSOR) {
+            reservas.add(0, usuario);
+        } else {
+            reservas.add(usuario);
+        }
     }
 
     public int tamanho() {
